@@ -10,6 +10,7 @@ This is a static HTML website ready for GitHub Pages or Cloudflare Pages.
 - `practica.html` — Ayna's five-section Sunday Practica description
 - `other-events.html` — links to Truly Tango, Tango Theory and CamTango only
 - `classes.html` — redirect for old internal bookmarks (no longer a navigation tab)
+- `codeofconduct.html` — is for behavious and social media during the event
 
 All navigation uses explicit `.html` files, which work when opened locally.
 
