@@ -80,6 +80,56 @@
 <p>We love capturing the magic of Labs! Photos and videos are regularly taken during our workshops and practicas, and some may be shared on our social media afterwards.</p>
 <p>By joining us and not flagging otherwise, we'll take it that you're happy to be filmed or photographed. If you'd rather not appear in any photos or videos, just have a word with Ayna or Ola and we'll make sure you're left out of the shots.</p>
 </section>
+  </section>
+<section class="home-carousel" aria-label="Photos from Cambridge Tango Labs">
+<div class="carousel-track">
+<img src="assets/IMG_8429.jpeg" alt="Tango dancers at Cambridge Tango Labs" loading="lazy"/>
+<img src="assets/IMG_5409.jpeg" alt="A couple dancing at the practica" loading="lazy"/>
+<img src="assets/IMG_5407.jpeg" alt="Dancers practising together" loading="lazy"/>
+<img src="assets/IMG_5540.jpeg" alt="A couple dancing tango" loading="lazy"/>
+<img src="assets/IMG_5411.jpeg" alt="Tango feet on the dance floor" loading="lazy"/>
+<img src="assets/IMG_5417.jpeg" alt="Black and white photo of tango dancers" loading="lazy"/>
+<img src="assets/IMG_5545.jpeg" alt="A couple dancing tango" loading="lazy"/>
+<img src="assets/IMG_5577.jpeg" alt="A couple dancing tango" loading="lazy"/>
+<img src="assets/IMG_5593.jpeg" alt="Tango dancers at Cambridge Tango Labs" loading="lazy"/>
+<img src="assets/IMG_5594.jpeg" alt="A couple dancing at the practica" loading="lazy"/>
+<img src="assets/IMG_5541.jpeg" alt="Black and white photo of dancers" loading="lazy"/>
+<img src="assets/IMG_5499.jpeg" alt="A couple in the embrace" loading="lazy"/>
+</div>
+<button class="carousel-btn prev" type="button" aria-label="Previous photo">‹</button>
+<button class="carousel-btn next" type="button" aria-label="Next photo">›</button>
+</section>
+<style>
+.home-carousel{position:relative;margin:2.5rem 0}
+.carousel-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.carousel-track::-webkit-scrollbar{display:none}
+.carousel-track img{flex:0 0 calc((100% - 2rem)/3);width:calc((100% - 2rem)/3);aspect-ratio:4/5;object-fit:cover;border-radius:12px;scroll-snap-align:start}
+@media (max-width:640px){.carousel-track img{flex-basis:80%;width:80%}}
+.carousel-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:#222;font-size:1.8rem;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.carousel-btn.prev{left:12px}
+.carousel-btn.next{right:12px}
+</style>
+<script>
+(function(){
+  var box=document.querySelector('.home-carousel');
+  var track=box.querySelector('.carousel-track');
+  function step(dir){
+    var img=track.querySelector('img');
+    var w=img.offsetWidth+parseFloat(getComputedStyle(track).columnGap||0);
+    var max=track.scrollWidth-track.clientWidth;
+    var x=track.scrollLeft+dir*w;
+    if(x>max+5)x=0;
+    if(x<-5)x=max;
+    track.scrollTo({left:x});
+  }
+  box.querySelector('.prev').addEventListener('click',function(){step(-1)});
+  box.querySelector('.next').addEventListener('click',function(){step(1)});
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var timer=setInterval(function(){step(1)},5000);
+    ['mouseenter','touchstart','focusin'].forEach(function(e){box.addEventListener(e,function(){clearInterval(timer)})});
+  }
+})();
+</script>
 </article>
 </main>
 <footer class="site-footer">
